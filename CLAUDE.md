@@ -62,6 +62,13 @@ work, and you delegate implementation to worker agents.
   or interactively in a separate terminal/tmux pane in that repo.
 - Parallel implementation work uses one `git worktree` per ticket.
 - Judge a worker by its result file and diff, never by its transcript.
+- The standing worker contract (`docs/worker-contract.md`) is
+  attached to every brief by the launcher. Briefs state only what is
+  specific to the ticket; they never restate or soften the contract.
+- Edits to a brief after launch do not reach the worker's copy.
+  Send corrections as a supplement file in the exchange directory,
+  and judge whether a supplement suffices or the run must restart
+  with a new run ID.
 - Subagents (`.claude/agents/`) are for quick research and review
   inside this session, not for implementation.
 

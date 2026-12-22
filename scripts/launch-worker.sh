@@ -65,6 +65,15 @@ Instructions from the supervisor:
   marker, first rename the marker to $marker_dir/$run_id.resumed,
   then work, rewrite the result file, and place the marker again."
 
+if [ -f "$sv_root/docs/worker-contract.md" ]; then
+  prompt="$prompt
+
+---
+Worker contract (standing terms, attached by the launcher -- the
+brief does not need to repeat them):
+$(cat "$sv_root/docs/worker-contract.md")"
+fi
+
 cd "$repo_dir"
 rc=0
 claude -p "$prompt" || rc=$?
