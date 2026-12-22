@@ -40,6 +40,12 @@ brief_file="$(cd "$(dirname "$brief_file")" && pwd)/$(basename "$brief_file")"
 mkdir -p "$(dirname "$result_file")"
 result_file="$(cd "$(dirname "$result_file")" && pwd)/$(basename "$result_file")"
 
+# Run ID and completion markers (see docs/worker-lifecycle.md).
+run_id="$(od -An -tx1 -N4 /dev/urandom | tr -d ' \n')"
+marker_dir="$(dirname "$result_file")"
+marker_file="$marker_dir/$run_id.done"
+printf '%s\n%s\n' "$(date -Iseconds)" "$repo_dir" > "$marker_dir/$run_id.started" || true
+
 prompt="$(cat "$brief_file")
 
 ---
@@ -50,8 +56,18 @@ Instructions from the supervisor:
   open questions, and anything you changed that the brief did not
   anticipate.
 - Do not push, do not open pull requests, do not modify files outside
-  this repository."
+  this repository.
+- Completion marker (run ID: $run_id): only after the result file is
+  completely written, create the marker file $marker_file -- write
+  $marker_file.tmp first, then rename it into place. Its first line
+  is \"completed\" if you finished, \"stopped\" if you stopped partway.
+- If you are asked to resume work in this session after placing the
+  marker, first rename the marker to $marker_dir/$run_id.resumed,
+  then work, rewrite the result file, and place the marker again."
 
 cd "$repo_dir"
-claude -p "$prompt"
-echo "worker finished; expect result at: $result_file"
+rc=0
+claude -p "$prompt" || rc=$?
+printf '%s\n%s\n' "$(date -Iseconds)" "$rc" > "$marker_dir/$run_id.ended" || true
+echo "worker finished (exit $rc); expect result at: $result_file"
+exit "$rc"

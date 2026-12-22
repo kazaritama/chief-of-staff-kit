@@ -10,4 +10,9 @@ Delegate ticket $ARGUMENTS to a worker.
 4. Show me the brief and the exact launch command. Wait for my
    approval before launching.
 5. Launch: scripts/launch-worker.sh <repo-or-worktree> <brief-file>
-6. Set the ticket status to `delegated` and note it in today's log.
+6. Set the ticket status to `delegated`, record the run ID and the
+   result_path in the ticket frontmatter, and note it in today's log.
+7. To learn about completion without polling, start
+   scripts/wait-worker-done.sh <marker-file> in the background.
+   The wait is a shell process and costs no tokens; see
+   docs/worker-lifecycle.md for the marker protocol.
