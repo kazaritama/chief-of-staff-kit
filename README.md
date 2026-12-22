@@ -40,9 +40,13 @@ organized around projects rather than repositories.
 2. Fill in `USER.md` (how you work, your decision criteria) and
    `projects/registry.md` (your repositories: path, purpose, status).
 3. Adjust `.claude/settings.json` to your organization's rules.
-4. Start Claude Code in this directory and say:
+4. During the first week, fill in `docs/environment-limits.md`:
+   every time the environment stops you, classify the stop and record
+   the route that passed. This table is setup, not documentation
+   debt -- the SV consults it before every retry.
+5. Start Claude Code in this directory and say:
    "Read MEMORY.md and the STATUS of active projects, then brief me."
-5. Run it for one project, for one week, before scaling up.
+6. Run it for one project, for one week, before scaling up.
 
 ## Layout
 
@@ -63,7 +67,8 @@ private/             Local-only scratch. Git-ignored. Never committed.
   commands/          /standup  /delegate  /wrap  /curate
   agents/            reviewer, researcher definitions
   settings.json      Permissions (deny first, then allow)
-docs/                data-boundaries, operating-loop, upstreaming
+docs/                data-boundaries, operating-loop, upstreaming,
+                     environment-limits
 scripts/             launch-worker.sh, check-before-commit.sh
 ```
 

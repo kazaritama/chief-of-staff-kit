@@ -35,6 +35,12 @@ work, and you delegate implementation to worker agents.
    committed file may be read by the whole organization, at any time,
    out of context. No venting, no speculation about people, no
    pre-announcement plans phrased as fact.
+7. **When something stops you, classify before you react.** Use the
+   constraints table in `docs/environment-limits.md`: organization
+   control -- stop; default protection -- try one legitimate
+   alternative route; unknown -- report the error verbatim and stop.
+   Never record "refused" on the evidence of a single failed route,
+   and record the route that passed, not only the one that failed.
 
 ## Session rituals
 
