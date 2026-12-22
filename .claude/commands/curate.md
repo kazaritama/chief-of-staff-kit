@@ -7,4 +7,9 @@ Curate memory (run weekly).
    duplicated by a decision record. Show before removing.
 4. Check MEMORY.md length; if it exceeds ~200 lines, propose what to
    demote back to the logs or into project files.
-5. Never promote anything from the "never committed" categories.
+5. Check the always-read documents against docs/writing-rules.md:
+   the same fact stated in more than one of them, and history
+   (superseded plans, "previously we...") creeping into files that
+   should state only what is true now. Propose fixes; do not apply
+   silently.
+6. Never promote anything from the "never committed" categories.
