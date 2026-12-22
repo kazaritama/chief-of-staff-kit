@@ -12,6 +12,10 @@ result_path: ~/sv-exchange/t-001/brief.result.md
 run_id: 1a2b3c4d
 decisions: 2026-01-05-worker-processes
 refs:
+due: 2026-01-09
+waiting_on:
+next_check:
+next_action: File the review outcome, then brief T-002
 created: 2026-01-05
 ---
 
@@ -48,4 +52,4 @@ report the full result in your result file.
 - Summary: middleware added, limits in config, 429 + Retry-After done
 - Tests: npm test -- 142 passed, 3 new
 - Open questions: none
-- Follow-ups filed: T-002 (apply the same pattern to /signup) proposed
+- Follow-ups filed: [T-002](projects/acme-web/tickets/T-002-signup-rate-limiting.md) (apply the same pattern to /signup) proposed

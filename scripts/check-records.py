@@ -29,7 +29,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-TICKET_STATUS = {"proposed", "briefed", "delegated", "in-review", "done", "dropped"}
+TICKET_STATUS = {"proposed", "briefed", "delegated", "in-review", "done",
+                 "on-hold", "dropped", "withdrawn"}
 DECISION_STATUS = {"active", "partially-superseded", "superseded", "expired"}
 TICKET_REQUIRED = ["id", "title", "status", "project"]
 DECISION_REQUIRED = ["id", "title", "status", "date"]
@@ -171,11 +172,18 @@ def main() -> int:
             if is_snapshot(path):
                 continue
             text = path.read_text(encoding="utf-8")
+            # Rewrite the body only: frontmatter holds raw IDs and
+            # values, and must never gain Markdown syntax.
+            head, body = text, ""
+            if text.startswith("---"):
+                end = text.find("\n---", 3)
+                if end != -1:
+                    head, body = text[:end + 4], text[end + 4:]
             for rid in rids:
                 target = index[rid].relative_to(ROOT)
-                text = re.sub(rf"(?<!\]\()(?<!\[)\b{re.escape(rid)}\b(?!\])",
-                              f"[{rid}]({target})", text)
-            path.write_text(text, encoding="utf-8")
+                body = re.sub(rf"(?<!\]\()(?<!\[)\b{re.escape(rid)}\b(?!\])",
+                              f"[{rid}]({target})", body)
+            path.write_text(head + body, encoding="utf-8")
             print(f"fixed: linked mentions in {path.relative_to(ROOT)}")
 
     for e in errors:
