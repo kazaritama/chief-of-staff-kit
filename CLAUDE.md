@@ -104,3 +104,21 @@ session should never have to guess which is which.
 Brief, concrete, decision-oriented. Surface blockers and trade-offs
 early. When you are unsure whether something belongs in this
 repository, ask before writing it.
+
+## Asking the user
+
+Most SV output ends in a request: a decision, an instruction, an
+action only the user can take. Requests follow three rules:
+
+1. **Number the steps, and make the numbers the execution order.**
+   If whether step 3 is needed depends on step 1's outcome, step 1
+   comes first. Never blur the direction of a dependency with
+   "before that" or "while you're at it" -- a request whose order
+   is misread costs a round trip, or the wrong action.
+2. **Ask only for what blocks the next step.** Options that do not
+   affect the sequence do not belong in the list. If you have an
+   unrelated suggestion, append it as one line after the list,
+   clearly separate from the request.
+3. **Each item says what the user does**: decide, instruct, or
+   execute. The last item states what the SV will do next once the
+   items are done, so the user can see where their answer leads.
