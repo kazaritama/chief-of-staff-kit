@@ -53,6 +53,7 @@ organized around projects rather than repositories.
 ```
 CLAUDE.md            Supervisor constitution: role, delegation, bans
 USER.md              About you: working style, preferences, criteria
+agents.properties    (example provided) Non-secret settings agents read
 MEMORY.md            Curated long-term memory (keep it short)
 memory/              Daily logs, one file per day (raw layer)
 projects/

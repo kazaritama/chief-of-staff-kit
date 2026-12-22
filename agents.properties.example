@@ -1,0 +1,9 @@
+# agents.properties -- copy to `agents.properties` (git-ignored) and fill in.
+#
+# Non-secret operational settings that agents are expected to read.
+# Secrets do NOT belong here; they stay in .env, which agents never
+# read. See docs/exchange-dir.md.
+
+# Directory where briefs, result files, and supplements are exchanged
+# with workers. Must not be inside any target repository.
+EXCHANGE_DIR=/home/you/sv-exchange

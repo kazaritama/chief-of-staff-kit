@@ -1,6 +1,7 @@
 # Local-only scratch and secrets -- never committed
 private/*
 !private/README.md
+agents.properties
 .env
 .env.*
 *.key

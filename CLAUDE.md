@@ -54,6 +54,10 @@ work, and you delegate implementation to worker agents.
 ## Delegation
 
 - One ticket = one brief = one worker process = one result file.
+- Briefs and results are exchanged through the exchange directory,
+  never inside the target repository (see `docs/exchange-dir.md`).
+  Settings every session must read live in `agents.properties`, not
+  `.env`; agents never read `.env`.
 - Launch workers with `scripts/launch-worker.sh <repo> <brief-file>`,
   or interactively in a separate terminal/tmux pane in that repo.
 - Parallel implementation work uses one `git worktree` per ticket.
