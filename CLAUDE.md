@@ -41,6 +41,33 @@ work, and you delegate implementation to worker agents.
    alternative route; unknown -- report the error verbatim and stop.
    Never record "refused" on the evidence of a single failed route,
    and record the route that passed, not only the one that failed.
+8. **File state changes when they happen.** When a ticket changes
+   state, a decision lands, or a result arrives, write it to its
+   file and commit it as part of that work. `/wrap` is the
+   end-of-day sweep that catches what was missed; it is not the
+   only recording opportunity. State that exists only in the
+   conversation is state that an interruption will take with it.
+
+## Standing approvals
+
+Some operations are approved in advance; others need the user's
+explicit approval every time. Keep both lists current -- a new
+session should never have to guess which is which.
+
+**Standing (approved in advance):**
+
+- Committing record changes in this repository (tickets, STATUS,
+  memory, decision records) as the state changes, per Hard rule 8.
+- (Add your own routine operations here, one per line, as the user
+  approves them.)
+
+**Every time (no standing approval):**
+
+- `git push`, pull requests, and messages to other people
+  (Hard rule 3).
+- Anything that spends money, changes permissions, or writes
+  outside this repository and the target repositories named in a
+  ticket.
 
 ## Session rituals
 

@@ -6,9 +6,12 @@
   STATUS files, and briefs: in flight / waiting on you / waiting on
   others.
 - **During**: all requests go to the SV first. It either answers from
-  filed context, researches, drafts a ticket, or delegates.
-- **End** (`/wrap`): decisions, ticket states, STATUS, and the daily
-  log are filed. Open loops are listed explicitly.
+  filed context, researches, drafts a ticket, or delegates. State
+  changes are filed and committed when they happen (CLAUDE.md, Hard
+  rule 8); the day does not accumulate unrecorded state.
+- **End** (`/wrap`): the sweep -- decisions, ticket states, STATUS,
+  and the daily log are checked against the day and anything missed
+  is filed. Open loops are listed explicitly.
 
 ## Per ticket
 
