@@ -1,11 +1,13 @@
 ---
 id: 2026-01-05-worker-processes
 title: Implementation workers run as separate Claude Code processes
-status: accepted
+status: active
 date: 2026-01-05
-supersedes:
-superseded-by:
-ticket: T-001
+due:
+superseded_by:
+related:
+refs: T-001
+decided_by: user
 ---
 
 # 2026-01-05: Implementation workers run as separate processes (example)

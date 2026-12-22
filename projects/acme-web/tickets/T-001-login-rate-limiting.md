@@ -3,9 +3,15 @@ id: T-001
 title: Add rate limiting to the login endpoint
 status: in-review
 project: acme-web
+parent:
+depends_on:
 repo: ~/src/acme-web
 branch: t-001-login-rate-limit
 worktree: ~/src/acme-web-t001
+result_path: ~/sv-exchange/t-001/brief.result.md
+run_id: 1a2b3c4d
+decisions: 2026-01-05-worker-processes
+refs:
 created: 2026-01-05
 ---
 

@@ -3,13 +3,23 @@ id: T-000
 title:
 status: proposed   # proposed | briefed | delegated | in-review | done | dropped
 project:
+parent:
+depends_on:
 repo:
 branch:
 worktree:
 result_path:
 run_id:
+decisions:
+refs:
 created:
 ---
+
+(Frontmatter holds the relations, by record ID: parent, depends_on,
+decisions, refs. In the body, refer to other records with relative
+Markdown links -- they render everywhere. Do not rely on a site
+generator to auto-link plain-text IDs; scripts/check-records.py
+warns about unlinked mentions.)
 
 # T-000: <title>
 

@@ -29,5 +29,13 @@ if [ -f .leak-words ]; then
   done < .leak-words
 fi
 
+# Record structure: fields, status vocabulary, links, ID references.
+# Errors fail here; warnings (unlinked mentions) do not.
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 scripts/check-records.py; then
+    fail=1
+  fi
+fi
+
 [ "$fail" -eq 0 ] && echo "check-before-commit: no tripwires hit"
 exit "$fail"
