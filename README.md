@@ -69,7 +69,11 @@ private/             Local-only scratch. Git-ignored. Never committed.
   agents/            reviewer, researcher definitions
   settings.json      Permissions (deny first, then allow)
 docs/                data-boundaries, operating-loop, upstreaming,
-                     environment-limits
+                     environment-limits, exchange-dir,
+                     worker-lifecycle, worker-contract,
+                     writing-rules, due-check-scheduler
+  addons/            Optional design-point docs: local-site,
+                     style-guard, codebase-layer, external-trackers
 scripts/             launch-worker.sh, check-before-commit.sh,
                      check-records.py, check-due.sh,
                      wait-worker-done.sh, cleanup-plan.sh,

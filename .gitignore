@@ -13,3 +13,6 @@ credentials*
 work/
 *.log
 .DS_Store
+
+# Python bytecode from the checker scripts
+__pycache__/
