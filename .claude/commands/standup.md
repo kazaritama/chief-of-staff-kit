@@ -9,7 +9,14 @@ Then brief me, in this order:
 2. Waiting on me -- decisions only I can make, with the file to read
 3. Waiting on others -- who, since when
 4. Risks -- anything whose STATUS and daily log disagree
-5. Workspace hygiene -- worktrees with uncommitted changes (in this
+5. Records vs. reality -- for in-flight tickets, compare the ticket's
+   stated state with the target repository: does the branch exist,
+   is there a result file at result_path, do the completion markers
+   (docs/worker-lifecycle.md) agree with the ticket? Flag where
+   reality is ahead of the records -- work that happened but was
+   never filed -- and where the records claim work the repository
+   does not show. Light checks only; do not deep-dive here.
+6. Workspace hygiene -- worktrees with uncommitted changes (in this
    repository and in the SV's own worktrees), and any worktree that
    still has the integration branch checked out. Detection only:
    report, do not clean up.
