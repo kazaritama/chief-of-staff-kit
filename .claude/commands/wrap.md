@@ -6,8 +6,8 @@ everything that exists only in this conversation:
 2. Ticket changes -> status/frontmatter updated; results filed from
    worker result files.
 3. Project state -> STATUS.md updated for every project touched.
-4. Append today's memory/YYYY-MM-DD.md log: what happened, what was
-   decided, open loops.
+4. Append today's memory log (memory/YYYY-MM-DD--topic.md): what
+   happened, what was decided, open loops.
 5. Inbox -> triage anything new; report where each item went.
 6. List open loops explicitly: waiting on me / on others / on workers.
 

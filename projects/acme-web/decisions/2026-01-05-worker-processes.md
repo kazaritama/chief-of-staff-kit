@@ -1,5 +1,5 @@
 ---
-id: ADR-001
+id: 2026-01-05-worker-processes
 title: Implementation workers run as separate Claude Code processes
 status: accepted
 date: 2026-01-05
@@ -8,7 +8,7 @@ superseded-by:
 ticket: T-001
 ---
 
-# ADR-001: Implementation workers run as separate processes (example)
+# 2026-01-05: Implementation workers run as separate processes (example)
 
 ## Context
 

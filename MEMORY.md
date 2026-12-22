@@ -1,7 +1,7 @@
 # MEMORY.md -- Curated long-term memory (template)
 
 Only what a future session needs on day one. Keep under ~200 lines.
-Daily detail lives in `memory/YYYY-MM-DD.md`.
+Daily detail lives in `memory/YYYY-MM-DD--topic.md`.
 
 ## Active projects
 
@@ -10,7 +10,8 @@ Daily detail lives in `memory/YYYY-MM-DD.md`.
 ## Standing decisions
 
 - (Link decision records instead of restating them, e.g.
-  "Worker delegation uses separate processes -- ADR-001")
+  "Worker delegation uses separate processes --
+  decisions/2026-01-05-worker-processes.md")
 
 ## People and teams (work context only)
 

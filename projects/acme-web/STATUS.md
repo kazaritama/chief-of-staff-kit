@@ -13,7 +13,8 @@ Updated: 2026-01-05
 
 ## Next
 
-- Decide session-store migration (see decisions/ADR-001.md context)
+- Decide session-store migration (see the context of
+  decisions/2026-01-05-worker-processes.md)
 
 ## Recent outcomes
 

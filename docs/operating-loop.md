@@ -26,6 +26,35 @@
   demote stale ones. MEMORY stays an index, not an archive.
 - Review dropped/stale tickets and the registry's accuracy.
 
+## Integration branch
+
+Parallel sessions commit to topic branches, never directly to the
+integration branch (in this kit's examples, `agent/sv`). The
+integration branch is the only route into `main`. Git cannot check
+out one branch in two worktrees at once, and finished sessions leave
+worktrees behind holding the integration branch checked out -- so
+the integration branch is advanced **without checking it out**:
+
+1. In your session's worktree, cut the topic branch from the
+   integration branch (`git switch -c agent/<topic> agent/sv`) and
+   commit there.
+2. At a checkpoint, merge the integration branch into the topic
+   branch (`git merge agent/sv`) and resolve conflicts on the topic
+   branch.
+3. Advance the integration branch by fast-forward only:
+   `git fetch . agent/<topic>:agent/sv`. If it is not a
+   fast-forward, this fails and changes nothing; go back to step 2.
+   Because this writes no working tree, it can carry commits that
+   touch paths the sandbox will not let a session write directly.
+4. Reverts work the same way: revert on the topic branch, then
+   step 3.
+5. After step 3, verify the integration branch's head equals the
+   topic branch's head. Do not trust a partial read of fetch output;
+   a rejection is easy to miss there.
+6. `/standup` reports any worktree that still has the integration
+   branch checked out, so it can be released before it blocks
+   someone.
+
 ## Restarts are normal
 
 End sessions freely. A new session that has read CLAUDE.md, MEMORY.md,

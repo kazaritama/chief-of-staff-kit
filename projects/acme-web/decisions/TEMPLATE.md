@@ -1,5 +1,10 @@
+File name: `YYYY-MM-DD-<slug>.md`, and the `id` is the same
+date-plus-slug. Decision records are not numbered: serial IDs force
+parallel sessions to coordinate on the next number, and collide when
+they do not. Dates do not collide.
+
 ---
-id: ADR-000
+id: 2026-01-05-<slug>
 title:
 status: proposed   # proposed | accepted | superseded | deprecated
 date:
@@ -8,7 +13,7 @@ superseded-by:
 ticket:
 ---
 
-# ADR-000: <title>
+# 2026-01-05: <title>
 
 ## Context
 

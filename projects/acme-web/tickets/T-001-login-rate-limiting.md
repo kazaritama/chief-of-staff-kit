@@ -14,8 +14,10 @@ created: 2026-01-05
 ## Why
 
 Repeated credential-stuffing attempts against /login in December.
-Decision context: projects/acme-web/decisions/ADR-001.md is unrelated;
-this follows the security review of 2026-01-03 (org-internal doc).
+Decision context:
+[2026-01-05-worker-processes](projects/acme-web/decisions/2026-01-05-worker-processes.md)
+is unrelated; this follows the security review of 2026-01-03
+(org-internal doc).
 
 ## Acceptance criteria
 

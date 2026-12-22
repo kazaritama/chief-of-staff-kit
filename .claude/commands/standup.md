@@ -6,5 +6,9 @@ Then brief me, in this order:
 2. Waiting on me -- decisions only I can make, with the file to read
 3. Waiting on others -- who, since when
 4. Risks -- anything whose STATUS and daily log disagree
+5. Workspace hygiene -- worktrees with uncommitted changes (in this
+   repository and in the SV's own worktrees), and any worktree that
+   still has the integration branch checked out. Detection only:
+   report, do not clean up.
 
 Do not start new work. This is a briefing only.

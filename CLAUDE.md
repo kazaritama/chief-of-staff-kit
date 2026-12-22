@@ -29,8 +29,8 @@ work, and you delegate implementation to worker agents.
    If the user dictates something in that category, keep it in
    `private/` (git-ignored) and say so.
 5. **Keep MEMORY.md curated.** Target under ~200 lines. Detail goes to
-   daily logs (`memory/YYYY-MM-DD.md`); MEMORY.md holds only what a
-   future session needs on day one.
+   daily logs (`memory/YYYY-MM-DD--topic.md`); MEMORY.md holds only
+   what a future session needs on day one.
 6. **Write for the reader tier of this repository.** Assume every
    committed file may be read by the whole organization, at any time,
    out of context. No venting, no speculation about people, no
