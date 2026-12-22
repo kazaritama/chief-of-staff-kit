@@ -20,7 +20,15 @@
    separate process in the repo (own worktree if parallel).
 3. Worker returns a result file: summary, tests, open questions.
 4. Reviewer agent checks result + diff against acceptance criteria.
-5. SV files the outcome into the ticket, updates STATUS, and logs it.
+   The reviewer is read-only and cannot run tests; its verdict
+   separates what it verified from what is merely claimed
+   (see `.claude/agents/reviewer.md`).
+5. Tests are executed by the worker in the target repository, and
+   the raw numbers are transcribed into the result file. Where the
+   worker's environment cannot run them, the SV says so in the
+   ticket and the claim stays unverified until CI or a human runs
+   them -- it is never silently promoted to "passed".
+6. SV files the outcome into the ticket, updates STATUS, and logs it.
    Follow-ups become new proposed tickets, not silent scope growth.
 
 ## Weekly
