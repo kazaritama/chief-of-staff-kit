@@ -70,7 +70,10 @@ private/             Local-only scratch. Git-ignored. Never committed.
   settings.json      Permissions (deny first, then allow)
 docs/                data-boundaries, operating-loop, upstreaming,
                      environment-limits
-scripts/             launch-worker.sh, check-before-commit.sh
+scripts/             launch-worker.sh, check-before-commit.sh,
+                     check-records.py, check-due.sh,
+                     wait-worker-done.sh, cleanup-plan.sh,
+                     reset-worktree.sh
 ```
 
 ## Operating principles

@@ -66,6 +66,24 @@ the integration branch is advanced **without checking it out**:
    branch checked out, so it can be released before it blocks
    someone.
 
+## Cleaning up worktrees
+
+Worktrees and topic branches accumulate; finished sessions leave
+them behind. Two scripts, kept apart on purpose:
+
+- `scripts/cleanup-plan.sh` -- read-only. Sorts worktrees and topic
+  branches into "safe to remove" and "needs review" (with the
+  reason), and prints the commands. The integration branch is
+  never a candidate.
+- `scripts/reset-worktree.sh` -- the destructive half. Dry-run by
+  default; with `--yes` it first backs up unmerged commits to
+  `refs/backup/<branch>-<timestamp>` and evacuates uncommitted
+  files outside git, then removes the worktree and its branch.
+
+In some sandboxes `git worktree remove` fails midway no matter
+what; there, cleanup stays a human job in a normal terminal, and
+the plan script is what tells the human what is safe.
+
 ## Restarts are normal
 
 End sessions freely. A new session that has read CLAUDE.md, MEMORY.md,
